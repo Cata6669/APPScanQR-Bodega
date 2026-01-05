@@ -49,7 +49,9 @@ public class MainActivity extends AppCompatActivity {
         verificarYPedirPermisosDeCamara();
 
         Button btnEscanear = findViewById(R.id.btnEscanear);
+        Button btnCerrarSesion = findViewById(R.id.btnCerrarSesion);
         tvCodigoLeido = findViewById(R.id.tvCodigoLeido);
+        
         btnEscanear.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -62,6 +64,13 @@ public class MainActivity extends AppCompatActivity {
                 escanear();
             }
         });
+        
+        btnCerrarSesion.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                cerrarSesion();
+            }
+        });
     }
 
     private void escanear() {
@@ -71,9 +80,10 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
         if (requestCode == CODIGO_PERMISOS_CAMARA) {
             if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                // Escanear directamten solo si fue pedido desde el botón
+                // Escanear directamente solo si fue pedido desde el botón
                 if (permisoSolicitadoDesdeBoton) {
                     escanear();
                 }
@@ -103,5 +113,13 @@ public class MainActivity extends AppCompatActivity {
         // Esto se llama cuando el usuario hace click en "Denegar" o
         // cuando lo denegó anteriormente
         Toast.makeText(MainActivity.this, "No puedes escanear si no das permiso", Toast.LENGTH_SHORT).show();
+    }
+    
+    private void cerrarSesion() {
+        Toast.makeText(MainActivity.this, "Sesión cerrada", Toast.LENGTH_SHORT).show();
+        Intent intent = new Intent(MainActivity.this, LoginActivity.class);
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(intent);
+        finish();
     }
 }
