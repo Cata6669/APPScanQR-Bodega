@@ -1,3 +1,54 @@
 <resources>
-    <string name="app_name">QRLector</string>
+    <string name="app_name">lector</string>
+    <string name="toolbar_title">lector de barra</string>
+    
+    <!-- Navegación -->
+    <string name="nav_inicio">Inicio</string>
+    <string name="nav_gestion_productos">Gestión de Productos</string>
+    <string name="nav_generar_boletas">Generar Boletas</string>
+    <string name="nav_buscar">Buscar Producto</string>
+    <string name="nav_cuenta">Cuenta</string>
+    <string name="nav_cerrar_sesion">Cerrar Sesión</string>
+    <string name="nav_subtitle">Sistema de Gestión</string>
+    <string name="navigation_drawer_open">Abrir menú de navegación</string>
+    <string name="navigation_drawer_close">Cerrar menú de navegación</string>
+    
+    <!-- Botones -->
+    <string name="escanear_producto">ESCANEAR\nPRODUCTO</string>
+    <string name="agregar_producto">Agregar Producto</string>
+    <string name="actualizar_producto">Actualizar Producto</string>
+    <string name="guardar">Guardar</string>
+    <string name="cancelar">Cancelar</string>
+    <string name="eliminar">Eliminar</string>
+    
+    <!-- Gestión de Productos -->
+    <string name="titulo_gestion_productos">Gestión de Productos</string>
+    <string name="escanear_para_agregar">Escanear para Agregar</string>
+    <string name="agregar_manual">Agregar Manualmente</string>
+    <string name="codigo_barras">Código de Barras</string>
+    <string name="nombre_producto">Nombre del Producto</string>
+    <string name="precio">Precio</string>
+    <string name="cantidad">Cantidad</string>
+    <string name="stock">Stock</string>
+    
+    <!-- Boletas -->
+    <string name="titulo_boletas">Generar Boleta</string>
+    <string name="agregar_a_boleta">Agregar a Boleta</string>
+    <string name="generar_boleta">Generar Boleta</string>
+    <string name="cliente">Cliente</string>
+    <string name="total">Total</string>
+    <string name="cantidad_producto">Cantidad</string>
+    
+    <!-- Búsqueda -->
+    <string name="buscar">Buscar</string>
+    <string name="buscar_por_nombre_o_codigo">Buscar por nombre o código</string>
+    
+    <!-- Mensajes -->
+    <string name="producto_agregado">Producto agregado exitosamente</string>
+    <string name="producto_actualizado">Producto actualizado exitosamente</string>
+    <string name="producto_eliminado">Producto eliminado</string>
+    <string name="error_campos_vacios">Por favor completa todos los campos</string>
+    <string name="error_codigo_duplicado">Ya existe un producto con ese código</string>
+    <string name="boleta_generada">Boleta generada exitosamente</string>
+    <string name="stock_insuficiente">Stock insuficiente</string>
 </resources>

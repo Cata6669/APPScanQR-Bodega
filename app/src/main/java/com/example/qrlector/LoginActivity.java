@@ -8,6 +8,7 @@ import android.widget.Button;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
 
 import com.google.android.material.textfield.TextInputEditText;
 
@@ -15,6 +16,7 @@ public class LoginActivity extends AppCompatActivity {
     
     private TextInputEditText etRut, etPassword;
     private Button btnLogin;
+    private Toolbar toolbar;
     
     // Credenciales de prueba (puedes cambiarlas)
     private static final String RUT_VALIDO = "12345678-9";
@@ -24,6 +26,10 @@ public class LoginActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
+        
+        // Configurar Toolbar
+        toolbar = findViewById(R.id.toolbar);
+        setSupportActionBar(toolbar);
         
         etRut = findViewById(R.id.etRut);
         etPassword = findViewById(R.id.etPassword);
