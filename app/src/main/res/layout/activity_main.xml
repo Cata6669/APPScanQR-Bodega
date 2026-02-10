@@ -37,7 +37,7 @@
             <!-- Botón grande de escanear centrado -->
             <Button
                 android:id="@+id/btnEscanear"
-                android:layout_width="260dp"
+                android:layout_width="300dp"
                 android:layout_height="200dp"
                 android:layout_marginTop="50dp"
                 android:text="@string/escanear_producto"
@@ -45,7 +45,7 @@
                 android:textStyle="bold"
                 android:backgroundTint="#6b21f3"
                 android:drawablePadding="16dp"
-                android:paddingTop="60dp"
+                android:paddingTop="40dp"
                 app:cornerRadius="40dp"
                 android:drawableTop="@android:drawable/ic_menu_camera" />
 
