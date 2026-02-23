@@ -67,6 +67,36 @@
         <activity 
             android:name=".DocumentosActivity"
             android:exported="false" />
+        
+        <activity 
+            android:name=".DashboardActivity"
+            android:exported="false"
+            android:parentActivityName=".MainActivity" />
+        
+        <activity 
+            android:name=".CategoriasActivity"
+            android:exported="false"
+            android:parentActivityName=".MainActivity" />
+        
+        <activity 
+            android:name=".StockActivity"
+            android:exported="false"
+            android:parentActivityName=".MainActivity" />
+        
+        <activity 
+            android:name=".VentasActivity"
+            android:exported="false"
+            android:parentActivityName=".MainActivity" />
+        
+        <activity 
+            android:name=".DetalleVentaActivity"
+            android:exported="false"
+            android:parentActivityName=".VentasActivity" />
+        
+        <activity 
+            android:name=".ComprasActivity"
+            android:exported="false"
+            android:parentActivityName=".MainActivity" />
 
     </application>
 

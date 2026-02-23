@@ -112,27 +112,6 @@ public class MainActivity extends AppCompatActivity
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.menu_main, menu);
-        
-        MenuItem searchItem = menu.findItem(R.id.action_search);
-        SearchView searchView = (SearchView) searchItem.getActionView();
-        
-        if (searchView != null) {
-            searchView.setQueryHint("Buscar producto...");
-            searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
-                @Override
-                public boolean onQueryTextSubmit(String query) {
-                    buscarYMostrarProducto(query);
-                    return true;
-                }
-                
-                @Override
-                public boolean onQueryTextChange(String newText) {
-                    // Opcionalmente puedes hacer búsqueda en tiempo real aquí
-                    return false;
-                }
-            });
-        }
-        
         return true;
     }
 
@@ -142,11 +121,26 @@ public class MainActivity extends AppCompatActivity
         
         if (id == R.id.nav_inicio) {
             // Ya estamos en inicio
+        } else if (id == R.id.nav_dashboard) {
+            Intent intent = new Intent(this, DashboardActivity.class);
+            startActivity(intent);
         } else if (id == R.id.nav_gestion_productos) {
             Intent intent = new Intent(this, GestionProductosActivity.class);
             startActivity(intent);
+        } else if (id == R.id.nav_categorias) {
+            Intent intent = new Intent(this, CategoriasActivity.class);
+            startActivity(intent);
+        } else if (id == R.id.nav_stock) {
+            Intent intent = new Intent(this, StockActivity.class);
+            startActivity(intent);
         } else if (id == R.id.nav_generar_boletas) {
             Intent intent = new Intent(this, BoletasActivity.class);
+            startActivity(intent);
+        } else if (id == R.id.nav_historial_ventas) {
+            Intent intent = new Intent(this, VentasActivity.class);
+            startActivity(intent);
+        } else if (id == R.id.nav_compras) {
+            Intent intent = new Intent(this, ComprasActivity.class);
             startActivity(intent);
         } else if (id == R.id.nav_buscar) {
             Intent intent = new Intent(this, BuscarProductoActivity.class);

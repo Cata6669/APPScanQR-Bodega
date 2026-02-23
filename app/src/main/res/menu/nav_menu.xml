@@ -8,20 +8,57 @@
             android:title="@string/nav_inicio" />
         
         <item
-            android:id="@+id/nav_gestion_productos"
-            android:icon="@android:drawable/ic_menu_edit"
-            android:title="@string/nav_gestion_productos" />
-        
-        <item
-            android:id="@+id/nav_generar_boletas"
-            android:icon="@android:drawable/ic_menu_agenda"
-            android:title="@string/nav_generar_boletas" />
-        
-        <item
-            android:id="@+id/nav_buscar"
-            android:icon="@android:drawable/ic_menu_search"
-            android:title="@string/nav_buscar" />
+            android:id="@+id/nav_dashboard"
+            android:icon="@android:drawable/ic_menu_compass"
+            android:title="Dashboard" />
     </group>
+    
+    <item android:title="Gestión">
+        <menu>
+            <item
+                android:id="@+id/nav_gestion_productos"
+                android:icon="@android:drawable/ic_menu_edit"
+                android:title="@string/nav_gestion_productos" />
+            
+            <item
+                android:id="@+id/nav_categorias"
+                android:icon="@android:drawable/ic_menu_sort_by_size"
+                android:title="Categorías" />
+            
+            <item
+                android:id="@+id/nav_stock"
+                android:icon="@android:drawable/ic_menu_gallery"
+                android:title="Inventario / Stock" />
+        </menu>
+    </item>
+    
+    <item android:title="Ventas y Compras">
+        <menu>
+            <item
+                android:id="@+id/nav_generar_boletas"
+                android:icon="@android:drawable/ic_menu_agenda"
+                android:title="@string/nav_generar_boletas" />
+            
+            <item
+                android:id="@+id/nav_historial_ventas"
+                android:icon="@android:drawable/ic_menu_recent_history"
+                android:title="Historial de Ventas" />
+            
+            <item
+                android:id="@+id/nav_compras"
+                android:icon="@android:drawable/ic_menu_add"
+                android:title="Compras" />
+        </menu>
+    </item>
+    
+    <item android:title="Otras Opciones">
+        <menu>
+            <item
+                android:id="@+id/nav_buscar"
+                android:icon="@android:drawable/ic_menu_search"
+                android:title="@string/nav_buscar" />
+        </menu>
+    </item>
     
     <item android:title="@string/nav_cuenta">
         <menu>

@@ -9,6 +9,7 @@ import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
 import android.widget.Toast;
+import android.widget.LinearLayout;
 import androidx.activity.result.ActivityResult;
 import androidx.activity.result.ActivityResultCallback;
 import androidx.activity.result.ActivityResultLauncher;
@@ -29,6 +30,7 @@ public class GestionProductosActivity extends AppCompatActivity {
     private DatabaseHelper db;
     private ActivityResultLauncher<Intent> escanerLauncher;
     private String codigoEscaneado = null;
+    private LinearLayout emptyState;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -42,6 +44,7 @@ public class GestionProductosActivity extends AppCompatActivity {
         db = new DatabaseHelper(this);
         
         // Configurar RecyclerView
+        emptyState = findViewById(R.id.emptyStateProductos);
         recyclerView = findViewById(R.id.recyclerViewProductos);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
         cargarProductos();
@@ -84,6 +87,15 @@ public class GestionProductosActivity extends AppCompatActivity {
     
     private void cargarProductos() {
         List<Producto> productos = db.obtenerTodosLosProductos();
+        
+        if (productos.isEmpty()) {
+            emptyState.setVisibility(View.VISIBLE);
+            recyclerView.setVisibility(View.GONE);
+        } else {
+            emptyState.setVisibility(View.GONE);
+            recyclerView.setVisibility(View.VISIBLE);
+        }
+        
         adapter = new ProductosAdapter(productos, new ProductosAdapter.OnProductoListener() {
             @Override
             public void onEditar(Producto producto) {

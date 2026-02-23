@@ -20,7 +20,10 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.qrlector.database.DatabaseHelper;
 import com.example.qrlector.models.ItemBoleta;
 import com.example.qrlector.models.Producto;
+import com.example.qrlector.models.Venta;
 import com.google.android.material.textfield.TextInputEditText;
+import org.json.JSONArray;
+import org.json.JSONObject;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
@@ -190,6 +193,10 @@ public class BoletasActivity extends AppCompatActivity {
         
         String fecha = new SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault()).format(new Date());
         
+        final String clienteFinal = cliente;
+        final double totalFinal = total;
+        final String fechaFinal = fecha;
+        
         StringBuilder detalles = new StringBuilder();
         detalles.append("Cliente: ").append(cliente).append("\n");
         detalles.append("Fecha: ").append(fecha).append("\n\n");
@@ -206,6 +213,23 @@ public class BoletasActivity extends AppCompatActivity {
             .setTitle("Boleta Generada")
             .setMessage(detalles.toString())
             .setPositiveButton("Aceptar", (dialog, which) -> {
+                // Guardar venta en la base de datos
+                try {
+                    JSONArray productosJson = new JSONArray();
+                    for (ItemBoleta item : itemsBoleta) {
+                        JSONObject productoJson = new JSONObject();
+                        productoJson.put("nombre", item.getProducto().getNombre());
+                        productoJson.put("precio", item.getProducto().getPrecio());
+                        productoJson.put("cantidad", item.getCantidad());
+                        productosJson.put(productoJson);
+                    }
+                    
+                    Venta venta = new Venta(clienteFinal, totalFinal, fechaFinal, productosJson.toString());
+                    db.agregarVenta(venta);
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+                
                 itemsBoleta.clear();
                 adapter.notifyDataSetChanged();
                 etCliente.setText("");
